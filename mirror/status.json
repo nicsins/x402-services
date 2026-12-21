@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20 01:42 AM CT",
+  "fetched_at": "2026-12-21 01:39 AM CT",
   "items": [
     {
       "shop": "x402-micro-pay.com",
@@ -21,7 +21,7 @@
       "shop": "x402-micro-pay.com",
       "source": "https://x402-micro-pay.com/llms.txt",
       "http_status": 200,
-      "bytes": 69388,
+      "bytes": 69462,
       "path": "x402-micro-pay/llms.txt",
       "note": ""
     },

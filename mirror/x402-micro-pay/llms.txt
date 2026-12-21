@@ -17,6 +17,7 @@
   Body: {"count":1,"version":4} · Price: $0.003 USDC on Base (atomic 3000) · payTo 0xc22f9CAEBAc37fE72D5142f35f21f6696Ea9Ef69
   Buyer gets: {"ok":true,"ids":["…uuid v4…"],"skill":"uuid_mint",…} for job IDs / idempotency keys
   Flow: unpaid POST → 402 + PAYMENT-REQUIRED → PAYMENT-SIGNATURE retry
+- Interactive try page (free, never pays): https://x402-micro-pay.com/try
 - Manifest: https://grokzilla.shop/.well-known/x402
 - Catalog (JSON): https://grokzilla.shop/api/catalog
 - OpenAPI: https://grokzilla.shop/openapi.json
