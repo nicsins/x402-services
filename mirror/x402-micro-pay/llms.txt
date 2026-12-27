@@ -4,12 +4,44 @@
 
 ## Identity
 
-- Primary (canonical): https://grokzilla.shop
-- Alias (same content, canonical points to primary): https://x402-micro-pay.com
+- Canonical agent/API host: https://x402-micro-pay.com
+- Brand storefront: https://grokzilla.shop
 - Protocol: x402 v2 exact scheme
 - Network: eip155:8453 (Base mainnet)
 - Asset: USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
 - Billing: paid only (free_beta: false)
+
+## On-Demand Gov Concierge
+
+POST https://x402-micro-pay.com/api/concierge/gov fetches an allowlisted public U.S. government API on demand and returns cleaned JSON, flattened CSV, or a structured summary.
+- Body: { "url": "https://<allowlisted host>/...", "format": "json" | "csv" | "summary" }
+- Per-call x402 price: $0.05 USDC on Base. Or send a Monthly Pass key.
+- Allowlist (17 hosts): api.bls.gov, api.census.gov, api.congress.gov, api.data.gov, api.eia.gov, api.fda.gov, api.fiscaldata.treasury.gov, api.nasa.gov, api.regulations.gov, api.usaspending.gov, api.weather.gov, clinicaltrials.gov, data.sec.gov, earthquake.usgs.gov, waterservices.usgs.gov, www.federalregister.gov, www.sec.gov
+- A missing url or a host outside the allowlist returns HTTP 400 and is not charged.
+
+## Monthly Pass (optional)
+
+Send `Authorization: Bearer x402p_live_<token>` or `X-Pass-Key: x402p_live_<token>` to skip the per-call 402 handshake. Per-call x402 stays live at the same prices.
+- Starter: $29/mo. 50,000 gov-data/cached calls, 50 concierge calls. 120 requests/min.
+- Pro: $89/mo. 150,000 gov-data/cached calls, 1,500 capped Pro compute calls, 250 concierge calls. 300 requests/min.
+- Custom / Fleet: $250+/mo. Default 250,000 gov-data/cached, 10,000 Pro compute, 2,500 concierge calls, adjustable per key. 1,200 requests/min.
+- Pricing and checkout: https://x402-micro-pay.com/pass
+- Tier definitions (JSON): https://x402-micro-pay.com/api/pass/tiers
+- Key status and remaining quotas: GET https://x402-micro-pay.com/api/pass/status with your key
+- Payment: USDC on Base. Start with POST https://x402-micro-pay.com/api/pass/checkout/usdc, then POST the transaction hash to https://x402-micro-pay.com/api/pass/activate/usdc.
+- Pass calls go through https://x402-micro-pay.com/pass/v1/<service>/<path>, or /api/skills/<slug> with a pass key header.
+- Successful pass responses carry X-Pass-Tier, X-Pass-Bucket, X-Pass-Used, X-Pass-Remaining, X-Pass-Limit and X-Pass-Reset.
+
+## Gov-data services (pass proxy paths)
+
+- /pass/v1/gov-macro-rates/… Fed funds, prime, mortgage rates, FOMC calendar
+- /pass/v1/gov-calendar/… market, federal, bank and USPS calendars, IRS deadlines
+- /pass/v1/gov-tax-retirement-limits/… IRS brackets, retirement, IRA, HSA/FSA limits (reference data, not tax advice)
+- /pass/v1/gov-sec-edgar/… SEC EDGAR company facts, CIK lookup, filings
+- /pass/v1/gov-federal-register/… rules, proposed rules, agency notices
+- /pass/v1/gov-treasury-yields/… Treasury yield curve, debt to the penny
+- /pass/v1/gov-bls-cpi/… CPI, unemployment, payrolls, PPI
+- /pass/v1/gov-fda-usda-recalls/… openFDA food, drug and device recalls (USDA FSIS recalls only when the FSIS API is reachable)
 
 ## Critical agent endpoints (start here)
 
@@ -114,7 +146,7 @@ Output: JSON, schema `grokzilla.partner-resale.v1` (envelope ok/schema/route/pro
 
 ## Human marketplace (isolated mint endpoints)
 
-306 pay-per-call services, each on its own host (*.vercel.app). Pay with x402 in USDC on Base. Prices and payTo are unchanged. Human pages: https://x402-micro-pay.com/s/<slug> · Full manifest with descriptions: https://x402-micro-pay.com/.well-known/x402
+305 pay-per-call services, each on its own host (*.vercel.app). Pay with x402 in USDC on Base. Prices and payTo are unchanged. Human pages: https://x402-micro-pay.com/s/<slug> · Full manifest with descriptions: https://x402-micro-pay.com/.well-known/x402
 
 | id | what it does | method | endpoint | typical price |
 |----|--------------|--------|----------|---------------|
