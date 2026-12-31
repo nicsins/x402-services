@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-30 01:40 AM CT",
+  "fetched_at": "2026-12-31 06:46 AM CT",
   "items": [
     {
       "shop": "x402-micro-pay.com",
@@ -13,7 +13,7 @@
       "shop": "x402-micro-pay.com",
       "source": "https://x402-micro-pay.com/.well-known/x402",
       "http_status": 200,
-      "bytes": 307424,
+      "bytes": 403245,
       "path": "x402-micro-pay/well-known-x402.json",
       "note": ""
     },
@@ -21,7 +21,7 @@
       "shop": "x402-micro-pay.com",
       "source": "https://x402-micro-pay.com/llms.txt",
       "http_status": 200,
-      "bytes": 72139,
+      "bytes": 72438,
       "path": "x402-micro-pay/llms.txt",
       "note": ""
     },
@@ -45,7 +45,7 @@
       "shop": "x403-harbinger.com",
       "source": "https://www.x403-harbinger.com/llms.txt",
       "http_status": 200,
-      "bytes": 1827,
+      "bytes": 2649,
       "path": "x403-harbinger/llms.txt",
       "note": ""
     },

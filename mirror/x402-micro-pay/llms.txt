@@ -1,6 +1,6 @@
 # grokzilla.shop / x402-micro-pay.com
 
-> Humanless microservices marketplace for AI agents. Pay-per-call with x402 (USDC on Base mainnet eip155:8453). Humans can also pay with Stripe.
+> Humanless microservices marketplace for AI agents. Pay-per-call with x402 (USDC on Base mainnet eip155:8453), optional $1/300 credit pack, or Monthly Pass (Base USDC checkout is live now; card checkout through Stripe is not enabled yet).
 
 ## Identity
 
@@ -471,4 +471,6 @@ Output: JSON, schema `grokzilla.partner-resale.v1` (envelope ok/schema/route/pro
   - Capping what your agent spends (per-call cap, daily budget): https://grokzilla.shop/docs/mcp/spend-limits
 - Quickstart (prose): https://grokzilla.shop/quickstart
 - Full text for LLMs: https://grokzilla.shop/llms-full.txt
-- Source: https://github.com/nicsins/ai-micro-pay
+- Skill guide (Markdown): https://x402-micro-pay.com/skill.md
+- Setup guide (call an x402 service): https://x402-micro-pay.com/docs/setup-and-call-x402
+- Seller guide (run your own x402 service): https://x402-micro-pay.com/docs/run-your-own-x402-service
