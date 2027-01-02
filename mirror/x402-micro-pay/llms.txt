@@ -60,9 +60,9 @@ Send `Authorization: Bearer x402p_live_<token>` or `X-Pass-Key: x402p_live_<toke
 - MCP discovery: https://grokzilla.shop/.well-known/mcp · server card: https://grokzilla.shop/.well-known/mcp/server-card.json
 - Pricing: https://grokzilla.shop/pricing
 - Terms: https://grokzilla.shop/terms
-- Daily utils (first-party): POST /api/skills/json-flatten, /api/skills/text-diff, /api/skills/url-normalize, /api/skills/html-clean, /api/skills/json-schema-validate, /api/skills/keyword-extract, /api/skills/token-count, /api/skills/json-sort ($0.003), /api/skills/sha256 ($0.003), /api/skills/uuid-mint ($0.003), /api/skills/slugify ($0.003), /api/skills/pii-redact ($0.003), /api/skills/csv-normalize ($0.003), /api/skills/base64 ($0.003), /api/skills/epoch-convert ($0.003), /api/skills/url-to-markdown ($0.003), /api/skills/token-risk ($0.005), /api/skills/json-repair ($0.0041), /api/skills/cron-next ($0.0031)
+- Daily utils (first-party): POST /api/skills/json-flatten, /api/skills/text-diff, /api/skills/url-normalize, /api/skills/html-clean, /api/skills/json-schema-validate, /api/skills/keyword-extract, /api/skills/token-count, /api/skills/json-sort ($0.003), /api/skills/sha256 ($0.003), /api/skills/uuid-mint ($0.003), /api/skills/slugify ($0.003), /api/skills/pii-redact ($0.003), /api/skills/csv-normalize ($0.003), /api/skills/base64 ($0.003), /api/skills/epoch-convert ($0.003), /api/skills/url-to-markdown ($0.003), /api/skills/token-risk ($0.005), /api/skills/json-repair ($0.0041), /api/skills/cron-next ($0.0031), /api/skills/html-to-json ($0.0035)
 - Skill endpoints are POST only: POST /api/skills/<slug> (POST only; GET returns usage and the 402 payment terms, never runs the skill)
-- Data services (free public sources, not charged on empty/failed): POST /api/skills/token-price ($0.002), /api/skills/email-check ($0.0032), /api/skills/news-brief ($0.0101), /api/skills/ip-intel ($0.0033), /api/skills/llm-cost-quote ($0.0034), /api/skills/address-validate ($0.001), /api/skills/gas-price ($0.001), /api/skills/erc20-meta ($0.002), /api/skills/dns-lookup ($0.002), /api/skills/name-resolve ($0.003), /api/skills/tx-status ($0.002), /api/skills/hex-decode ($0.001), /api/skills/block-number ($0.001), /api/skills/whois-rdap ($0.003)
+- Data services (free public sources, not charged on empty/failed): POST /api/skills/token-price ($0.002), /api/skills/email-check ($0.0032), /api/skills/news-brief ($0.0101), /api/skills/ip-intel ($0.0033), /api/skills/llm-cost-quote ($0.0034), /api/skills/address-validate ($0.001), /api/skills/gas-price ($0.001), /api/skills/erc20-meta ($0.002), /api/skills/dns-lookup ($0.002), /api/skills/name-resolve ($0.003), /api/skills/tx-status ($0.002), /api/skills/hex-decode ($0.001), /api/skills/block-number ($0.001), /api/skills/whois-rdap ($0.003), /api/skills/batch-token-price ($0.0045 flat for 1-10 Base tokens; not charged if every token fails)
 
 ## How agents pay
 
@@ -92,6 +92,7 @@ Streamable HTTP JSON-RPC at https://grokzilla.shop/mcp. Quickstart: https://grok
 | text_diff | POST | /api/skills/text-diff | $0.006 |
 | url_normalize | POST | /api/skills/url-normalize | $0.005 |
 | html_clean | POST | /api/skills/html-clean | $0.008 |
+| html_to_json | POST | /api/skills/html-to-json | $0.0035 |
 | json_schema_validate | POST | /api/skills/json-schema-validate | $0.006 |
 | keyword_extract | POST | /api/skills/keyword-extract | $0.008 |
 | token_count | POST | /api/skills/token-count | $0.004 |
@@ -107,6 +108,7 @@ Streamable HTTP JSON-RPC at https://grokzilla.shop/mcp. Quickstart: https://grok
 | json_repair | POST | /api/skills/json-repair | $0.0041 |
 | cron_next | POST | /api/skills/cron-next | $0.0031 |
 | token_price | POST | /api/skills/token-price | $0.002 |
+| batch_token_price | POST | /api/skills/batch-token-price | $0.0045 |
 | email_check | POST | /api/skills/email-check | $0.0032 |
 | news_brief | POST | /api/skills/news-brief | $0.0101 |
 | ip_intel | POST | /api/skills/ip-intel | $0.0033 |
@@ -120,6 +122,12 @@ Streamable HTTP JSON-RPC at https://grokzilla.shop/mcp. Quickstart: https://grok
 | hex_decode | POST | /api/skills/hex-decode | $0.001 |
 | block_number | POST | /api/skills/block-number | $0.001 |
 | whois_rdap | POST | /api/skills/whois-rdap | $0.003 |
+
+## HTML to JSON and batch token prices (POST, JSON body)
+
+- /api/skills/html-to-json ($0.0035): { "html", "fields"?, "base_url"? } -> { ok, title, meta, headings[], tables[{headers,rows}], links[{text,href}], json_ld[] }. Parses the HTML you send, offline; never fetches a URL.
+- /api/skills/batch-token-price ($0.0045 flat): { "tokens": [1-10 Base ERC-20 addresses], "chain"?: "base" } -> { ok, chain, results[{token, ok, symbol, price_usd, as_of, error}], disclaimer }. Per-token errors; if every token fails, 422 all_tokens_failed, charged: false, never settled. Data only, not investment advice.
+- /api/skills/pii-redact ($0.003): { "text", "mode"?: "redact" | "detect" }. Omit mode or use "redact" for the usual redacted output. "detect" returns { ok, mode, matches[{type,start,end,text}], counts_by_type, total } with offsets into the original text and no redaction.
 
 Exact live prices: GET /api/catalog (price_usd). Every call is paid. 402 responses include JSON body + PAYMENT-REQUIRED header.
 

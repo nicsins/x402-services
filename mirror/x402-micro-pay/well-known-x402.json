@@ -150,6 +150,17 @@
       "docs": "https://grokzilla.shop/docs/html-clean"
     },
     {
+      "id": "html_to_json",
+      "name": "HTML to JSON",
+      "description": "Parse raw HTML you supply (offline, never fetches a URL) into JSON: title, meta tags, headings, tables, links and JSON-LD. Optional fields filter and base_url for resolving relative links. Deterministic.",
+      "url": "https://grokzilla.shop/api/skills/html-to-json",
+      "method": "POST",
+      "price": "$0.0035",
+      "network": "eip155:8453",
+      "mimeType": "application/json",
+      "docs": "https://grokzilla.shop/docs/html-to-json"
+    },
+    {
       "id": "json_schema_validate",
       "name": "JSON Schema Validator",
       "description": "Cheap schema gate: type, required, properties, array items, plus format checks (email, date, date-time, uri, ipv4, ipv6, uuid, hostname).",
@@ -218,7 +229,7 @@
     {
       "id": "pii_redact",
       "name": "PII Redactor",
-      "description": "Redact emails, phone numbers, SSN-shaped strings, Luhn-valid card numbers and IPv4 addresses with typed placeholders. Deterministic, no network.",
+      "description": "Redact emails, phone numbers, SSN-shaped strings, Luhn-valid card numbers and IPv4 addresses with typed placeholders. Deterministic, no network. Optional mode \"detect\" returns matches with type and start/end offsets into the original text plus counts_by_type, without redacting; omit mode or use \"redact\" for the usual redacted output.",
       "url": "https://grokzilla.shop/api/skills/pii-redact",
       "method": "POST",
       "price": "$0.003",
@@ -313,6 +324,17 @@
       "network": "eip155:8453",
       "mimeType": "application/json",
       "docs": "https://grokzilla.shop/docs/token-price"
+    },
+    {
+      "id": "batch_token_price",
+      "name": "Batch Token Price (Base)",
+      "description": "USD prices for 1-10 Base ERC-20 tokens in one call, flat price. Each token is cross-checked between DeFiLlama and the deepest on-chain pool (same data path as token-price) and gets its own result or error. Not charged if every token fails. Data only, not investment advice.",
+      "url": "https://grokzilla.shop/api/skills/batch-token-price",
+      "method": "POST",
+      "price": "$0.0045",
+      "network": "eip155:8453",
+      "mimeType": "application/json",
+      "docs": "https://grokzilla.shop/docs/batch-token-price"
     },
     {
       "id": "email_check",
